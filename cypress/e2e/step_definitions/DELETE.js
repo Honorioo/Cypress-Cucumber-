@@ -1,0 +1,26 @@
+import { Given, When, Then } from "cypress-cucumber-preprocessor/steps";
+import { faker } from "@faker-js/faker";
+
+Given('que o usuario tenha pelo menos uma pessoa cadastrada', () => {
+    const name = faker.person.fullName();
+    const email = faker.internet.email();
+    const gender = faker.person.sexType();
+    const status = "active"
+
+    cy.createUser(name, email, gender, status)   
+});
+
+And('preciso excluir um cadastro', () => {
+    return true;
+});
+
+When('o usuario envia uma requisicao DELETE para o endpoint', () => {
+    cy.get('@createdUserId').then((userID) => {
+        cy.deleteUser(userID)
+    })
+});
+
+Then('o usuario recebera o codigo 204, de usuário deletado', () => {
+    return true;
+});
+
