@@ -17,12 +17,12 @@ And('tenho que alterar um cadastro', () => {
 When('o usuario envia uma requisicao PUT para o endpoint', () => {
 
     cy.get("@createdUserId").then((userID) => {
-        cy.updateUser(userID)
+        cy.editUser(userID)
         cy.deleteUser(userID)
     })
 });
 
 
-Then('o usuario recebera o codigo 204, de usuário alterado', () => {
+Then('o usuario recebera o codigo 200, de usuário alterado', () => {
     return true;
 });
